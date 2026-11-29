@@ -126,7 +126,7 @@ return (new Config())
         'compact_nullable_type_declaration' => true,
         'declare_strict_types' => ['strategy' => 'enforce'],
         'concat_space' => ['spacing' => 'one'],
-        'fully_qualified_strict_types' => true,
+        'fully_qualified_strict_types' => ['import_symbols' => true],
         'global_namespace_import' => [
             'import_classes' => true,
             'import_constants' => true,
