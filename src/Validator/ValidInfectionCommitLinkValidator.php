@@ -47,8 +47,9 @@ use Webmozart\Assert\Assert;
  */
 class ValidInfectionCommitLinkValidator extends ConstraintValidator
 {
-    public function __construct(private readonly InfectionCommitResolver $infectionCommitResolver)
-    {
+    public function __construct(
+        private readonly InfectionCommitResolver $infectionCommitResolver,
+    ) {
     }
 
     public function validate(mixed $link, Constraint $constraint): void

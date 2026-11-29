@@ -44,8 +44,10 @@ use PhpParser\PrettyPrinter\Standard;
 
 final readonly class CodeSanitizer
 {
-    public function __construct(private Parser $parser, private Standard $prettyPrinter)
-    {
+    public function __construct(
+        private Parser $parser,
+        private Standard $prettyPrinter,
+    ) {
     }
 
     public function sanitize(string $originalPhpCode): string

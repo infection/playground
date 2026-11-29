@@ -142,6 +142,7 @@ return (new Config())
             'syntax' => 'short',
         ],
         'logical_operators' => true,
+        'multiline_promoted_properties' => true,
         'native_constant_invocation' => true,
         'native_function_invocation' => [
             'include' => ['@internal'],

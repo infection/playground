@@ -39,8 +39,10 @@ use function sprintf;
 
 final readonly class Error
 {
-    private function __construct(private string $message, private int $line)
-    {
+    private function __construct(
+        private string $message,
+        private int $line,
+    ) {
     }
 
     public static function forbiddenFunction(string $function, int $line): self

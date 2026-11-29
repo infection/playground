@@ -57,9 +57,10 @@ class AstRun
     #[ORM\Column(type: 'string', length: 32, unique: true)]
     private string $inputHash;
 
-    public function __construct(#[ORM\Column(type: 'text')]
-        private string $code)
-    {
+    public function __construct(
+        #[ORM\Column(type: 'text')]
+        private string $code,
+    ) {
         $this->inputHash = self::hashInput($this->code);
     }
 

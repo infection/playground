@@ -37,8 +37,11 @@ namespace App\Infection;
 
 final readonly class RunResult
 {
-    public function __construct(private string $ansiOutput, private ?string $jsonLog, private bool $isBuildFailure = false)
-    {
+    public function __construct(
+        private string $ansiOutput,
+        private ?string $jsonLog,
+        private bool $isBuildFailure = false,
+    ) {
     }
 
     public static function fromError(string $output): self

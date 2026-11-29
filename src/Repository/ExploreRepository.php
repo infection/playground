@@ -52,8 +52,9 @@ use function intdiv;
  */
 final readonly class ExploreRepository
 {
-    public function __construct(private EntityManagerInterface $entityManager)
-    {
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+    ) {
     }
 
     /**
