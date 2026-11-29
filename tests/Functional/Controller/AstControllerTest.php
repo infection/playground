@@ -42,6 +42,9 @@ use Hashids\Hashids;
 use function json_decode;
 use function json_encode;
 use const PHP_INT_MAX;
+use PhpParser\Node\Expr\BinaryOp\Plus;
+use PhpParser\Node\Scalar\String_;
+use PhpParser\Node\Stmt\Echo_;
 use function random_int;
 use function sprintf;
 use function str_repeat;
@@ -73,9 +76,9 @@ final class AstControllerTest extends WebTestCase
 
         self::assertSame(200, $client->getResponse()->getStatusCode());
         self::assertSame([
-            ['Stmt\Echo_', 6, 19, -1, [['exprs', [1, 2]]], \PhpParser\Node\Stmt\Echo_::class],
-            ['Scalar\String_', 11, 14, 0, [['value', '"é"']], \PhpParser\Node\Scalar\String_::class],
-            ['Expr\Variable', 16, 18, 0, [['name', '"a"']], \PhpParser\Node\Stmt\Echo_::class],
+            ['Stmt\Echo_', 6, 19, -1, [['exprs', [1, 2]]], Echo_::class],
+            ['Scalar\String_', 11, 14, 0, [['value', '"é"']], String_::class],
+            ['Expr\Variable', 16, 18, 0, [['name', '"a"']], Echo_::class],
         ], $nodes);
     }
 
@@ -201,7 +204,7 @@ final class AstControllerTest extends WebTestCase
         $node = $nodes[13 - 1];
         self::assertSame('Expr\Variable', $node[0]);
         self::assertSame([['name', '"b"']], $node[4]);
-        self::assertSame(\PhpParser\Node\Expr\BinaryOp\Plus::class, $node[5]);
+        self::assertSame(Plus::class, $node[5]);
         self::assertSame('Expr\BinaryOp\Plus', $nodes[$node[3]][0]);
     }
 
