@@ -46,8 +46,9 @@ use Webmozart\Assert\Assert;
 
 class ValidPhpCodeValidator extends ConstraintValidator
 {
-    public function __construct(private readonly CodeValidator $codeValidator)
-    {
+    public function __construct(
+        private readonly CodeValidator $codeValidator,
+    ) {
     }
 
     public function validate(mixed $phpCode, Constraint $constraint): void

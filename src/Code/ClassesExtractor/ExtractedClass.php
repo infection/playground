@@ -40,8 +40,11 @@ final readonly class ExtractedClass
     /**
      * @param array<int, int> $lineMap line in the extracted file => line in the submitted code
      */
-    public function __construct(private string $className, private string $code, private array $lineMap = [])
-    {
+    public function __construct(
+        private string $className,
+        private string $code,
+        private array $lineMap = [],
+    ) {
     }
 
     public function getClassName(): string

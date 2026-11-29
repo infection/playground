@@ -46,8 +46,12 @@ use Webmozart\Assert\Assert;
 
 final readonly class ClassesExtractor
 {
-    public function __construct(private Parser $parser, private NodeTraverser $traverser, private Standard $prettyPrinter, private ExtractClassesVisitor $extractClassesVisitor)
-    {
+    public function __construct(
+        private Parser $parser,
+        private NodeTraverser $traverser,
+        private Standard $prettyPrinter,
+        private ExtractClassesVisitor $extractClassesVisitor,
+    ) {
     }
 
     /**

@@ -65,8 +65,11 @@ class Runner
     // a handful of escaped mutants take longer than 30 seconds
     private const int PHPSTAN_PROCESS_TIMEOUT_SEC = 90;
 
-    public function __construct(private readonly Filesystem $filesystem, private readonly ClassesExtractor $classesExtractor, private readonly InfectionSourceBuilder $infectionSourceBuilder)
-    {
+    public function __construct(
+        private readonly Filesystem $filesystem,
+        private readonly ClassesExtractor $classesExtractor,
+        private readonly InfectionSourceBuilder $infectionSourceBuilder,
+    ) {
     }
 
     public function run(

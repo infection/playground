@@ -49,8 +49,9 @@ use Webmozart\Assert\Assert;
 
 class JsonSchemaValidator extends ConstraintValidator
 {
-    public function __construct(private readonly string $projectDir)
-    {
+    public function __construct(
+        private readonly string $projectDir,
+    ) {
     }
 
     public function validate(mixed $value, Constraint $constraint): void
