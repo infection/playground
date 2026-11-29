@@ -37,10 +37,13 @@ namespace App\Tests\Unit\Code;
 
 use App\Code\Validator\CodeValidator;
 use App\Code\Validator\Error;
+use function array_keys;
 use function array_map;
+use function count;
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use function range;
 use function sprintf;
 
 final class CodeValidatorTest extends TestCase
@@ -70,6 +73,16 @@ final class CodeValidatorTest extends TestCase
         );
 
         self::assertSame($expectedErrors, $actualErrorMessages);
+    }
+
+    public function test_it_lists_functions_disabled_on_php_level_without_the_ones_phpunit_needs(): void
+    {
+        $disabledFunctions = CodeValidator::getListOfDisabledFunctionsOnPhpLevel();
+
+        self::assertSame(range(0, count($disabledFunctions) - 1), array_keys($disabledFunctions));
+        self::assertContains('exec', $disabledFunctions);
+        self::assertNotContains('getenv', $disabledFunctions);
+        self::assertNotContains('fileperms', $disabledFunctions);
     }
 
     public static function provideCodeExamples(): Generator
