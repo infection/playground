@@ -58,10 +58,10 @@ use ZipArchive;
 
 final class InfectionSourceBuilderTest extends TestCase
 {
-    private const SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
+    private const string SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
 
     // records its arguments and COMPOSER_HOME in the sources, and installs the dependencies
-    private const COMPOSER = <<<'SH'
+    private const string COMPOSER = <<<'SH'
         #!/bin/sh
         printf '%s\n' "$@" > composer-arguments
         printf '%s' "$COMPOSER_HOME" > composer-home
@@ -69,7 +69,7 @@ final class InfectionSourceBuilderTest extends TestCase
         mkdir vendor
         SH;
 
-    private const FAILING_COMPOSER = <<<'SH'
+    private const string FAILING_COMPOSER = <<<'SH'
         #!/bin/sh
         echo 'Your lock file does not contain a compatible set of packages.' >&2
         exit 2
@@ -105,10 +105,7 @@ final class InfectionSourceBuilderTest extends TestCase
         self::assertSame('#!/usr/bin/env php', file_get_contents($binaryPath));
         self::assertTrue($builder->isBuilt(self::SHA));
         self::assertDirectoryExists($buildDir . '/vendor');
-        self::assertSame(
-            "install\n--no-dev\n--no-scripts\n--no-plugins\n--no-interaction\n--no-progress\n--prefer-dist\n--classmap-authoritative\n",
-            file_get_contents($buildDir . '/composer-arguments'),
-        );
+        self::assertSame("install\n--no-dev\n--no-scripts\n--no-plugins\n--no-interaction\n--no-progress\n--prefer-dist\n--classmap-authoritative\n", file_get_contents($buildDir . '/composer-arguments'));
         self::assertSame($this->buildsDir . '/.composer', file_get_contents($buildDir . '/composer-home'));
         // no token, no authentication
         self::assertSame('', file_get_contents($buildDir . '/composer-auth'));
@@ -126,10 +123,7 @@ final class InfectionSourceBuilderTest extends TestCase
 
         $builder->build(new InfectionCommit(self::SHA));
 
-        self::assertSame(
-            '{"github-oauth":{"github.com":"github_pat_test"}}',
-            file_get_contents($this->buildsDir . '/' . self::SHA . '/composer-auth'),
-        );
+        self::assertSame('{"github-oauth":{"github.com":"github_pat_test"}}', file_get_contents($this->buildsDir . '/' . self::SHA . '/composer-auth'));
     }
 
     public function test_the_build_restarts_the_request_time_limit(): void

@@ -61,7 +61,7 @@ final class BackfillExampleStatsCommandTest extends KernelTestCase
         self::entityManager()->getConnection()->executeStatement('DELETE FROM example_mutator');
         self::entityManager()->clear();
 
-        $tester = new CommandTester((new Application(self::bootKernel()))->find('app:example:backfill-stats'));
+        $tester = new CommandTester(new Application(self::bootKernel())->find('app:example:backfill-stats'));
 
         self::assertSame(0, $tester->execute([]));
         self::assertStringContainsString('Updated the stats of 2 runs.', $tester->getDisplay());
@@ -100,7 +100,7 @@ final class BackfillExampleStatsCommandTest extends KernelTestCase
         self::entityManager()->getConnection()->executeStatement('UPDATE example SET mutants_total = NULL, killed_count = NULL');
         self::entityManager()->clear();
 
-        $tester = new CommandTester((new Application(self::bootKernel()))->find('app:example:backfill-stats'));
+        $tester = new CommandTester(new Application(self::bootKernel())->find('app:example:backfill-stats'));
 
         self::assertSame(0, $tester->execute(['--batch-size' => 2]));
         self::assertStringContainsString('Updated the stats of 3 runs.', $tester->getDisplay());

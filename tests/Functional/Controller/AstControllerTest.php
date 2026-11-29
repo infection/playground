@@ -48,9 +48,9 @@ use function str_repeat;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-class AstControllerTest extends WebTestCase
+final class AstControllerTest extends WebTestCase
 {
-    private const OLD_EXAMPLE = "<?php\nfunction add(int \$a, int \$b): int\n{\n    return \$a + \$b;\n}";
+    private const string OLD_EXAMPLE = "<?php\nfunction add(int \$a, int \$b): int\n{\n    return \$a + \$b;\n}";
 
     public function test_it_renders_the_explorer(): void
     {
@@ -58,11 +58,11 @@ class AstControllerTest extends WebTestCase
 
         $client->request('GET', '/ast');
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame(200, $client->getResponse()->getStatusCode());
 
         $initial = self::initialData($client);
-        static::assertNull($initial['code']);
-        static::assertNull($initial['xray']);
+        self::assertNull($initial['code']);
+        self::assertNull($initial['xray']);
     }
 
     public function test_it_returns_nodes_with_utf16_offsets(): void
@@ -71,15 +71,12 @@ class AstControllerTest extends WebTestCase
 
         $nodes = self::postXRay($client, '<?php echo "é", $a;');
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
-        static::assertSame(
-            [
-                ['Stmt\Echo_', 6, 19, -1, [['exprs', [1, 2]]], 'PhpParser\Node\Stmt\Echo_'],
-                ['Scalar\String_', 11, 14, 0, [['value', '"é"']], 'PhpParser\Node\Scalar\String_'],
-                ['Expr\Variable', 16, 18, 0, [['name', '"a"']], 'PhpParser\Node\Stmt\Echo_'],
-            ],
-            $nodes,
-        );
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame([
+            ['Stmt\Echo_', 6, 19, -1, [['exprs', [1, 2]]], \PhpParser\Node\Stmt\Echo_::class],
+            ['Scalar\String_', 11, 14, 0, [['value', '"é"']], \PhpParser\Node\Scalar\String_::class],
+            ['Expr\Variable', 16, 18, 0, [['name', '"a"']], \PhpParser\Node\Stmt\Echo_::class],
+        ], $nodes);
     }
 
     public function test_it_describes_flags_child_nodes_and_resolved_names(): void
@@ -88,19 +85,19 @@ class AstControllerTest extends WebTestCase
 
         $nodes = self::postXRay($client, '<?php namespace N; class A extends B { public static function f(int $x) {} }');
 
-        static::assertSame('Stmt\Namespace_', $nodes[0][0]);
-        static::assertSame('Name', $nodes[1][0]);
-        static::assertSame('Stmt\Class_', $nodes[2][0]);
-        static::assertSame('Name\FullyQualified', $nodes[4][0]);
-        static::assertContains(['name', '"N\\\\B"'], $nodes[4][4]);
+        self::assertSame('Stmt\Namespace_', $nodes[0][0]);
+        self::assertSame('Name', $nodes[1][0]);
+        self::assertSame('Stmt\Class_', $nodes[2][0]);
+        self::assertSame('Name\FullyQualified', $nodes[4][0]);
+        self::assertContains(['name', '"N\\\\B"'], $nodes[4][4]);
 
         $method = $nodes[5];
 
-        static::assertSame('Stmt\ClassMethod', $method[0]);
-        static::assertSame(2, $method[3]);
-        static::assertContains(['flags', 'MODIFIER_PUBLIC | MODIFIER_STATIC (9)'], $method[4]);
-        static::assertContains(['params', [7]], $method[4]);
-        static::assertSame('Param', $nodes[7][0]);
+        self::assertSame('Stmt\ClassMethod', $method[0]);
+        self::assertSame(2, $method[3]);
+        self::assertContains(['flags', 'MODIFIER_PUBLIC | MODIFIER_STATIC (9)'], $method[4]);
+        self::assertContains(['params', [7]], $method[4]);
+        self::assertSame('Param', $nodes[7][0]);
     }
 
     public function test_it_returns_parse_errors(): void
@@ -109,11 +106,8 @@ class AstControllerTest extends WebTestCase
 
         $response = self::postJson($client, '/ast/xray', ['code' => '<?php $a ==== $b;']);
 
-        static::assertSame(422, $client->getResponse()->getStatusCode());
-        static::assertSame(
-            ['error' => ['message' => "Syntax error, unexpected '='", 'startLine' => 1, 'startColumn' => 13, 'endColumn' => 13]],
-            $response,
-        );
+        self::assertSame(422, $client->getResponse()->getStatusCode());
+        self::assertSame(['error' => ['message' => "Syntax error, unexpected '='", 'startLine' => 1, 'startColumn' => 13, 'endColumn' => 13]], $response);
     }
 
     public function test_it_rejects_invalid_payload(): void
@@ -122,7 +116,7 @@ class AstControllerTest extends WebTestCase
 
         $client->request('POST', '/ast/xray', [], [], ['CONTENT_TYPE' => 'application/json'], '{"foo": 1}');
 
-        static::assertSame(400, $client->getResponse()->getStatusCode());
+        self::assertSame(400, $client->getResponse()->getStatusCode());
     }
 
     public function test_it_rejects_too_long_code(): void
@@ -133,11 +127,8 @@ class AstControllerTest extends WebTestCase
         foreach (['/ast/xray', '/ast/share'] as $endpoint) {
             $client->request('POST', $endpoint, [], [], ['CONTENT_TYPE' => 'application/json'], (string) json_encode(['code' => $code]));
 
-            static::assertSame(413, $client->getResponse()->getStatusCode());
-            static::assertSame(
-                ['error' => ['message' => sprintf('Code is too long. It should have %d characters or less.', AstController::MAX_CODE_LENGTH)]],
-                json_decode((string) $client->getResponse()->getContent(), true),
-            );
+            self::assertSame(413, $client->getResponse()->getStatusCode());
+            self::assertSame(['error' => ['message' => sprintf('Code is too long. It should have %d characters or less.', AstController::MAX_CODE_LENGTH)]], json_decode((string) $client->getResponse()->getContent(), true));
         }
     }
 
@@ -149,7 +140,7 @@ class AstControllerTest extends WebTestCase
 
         $client->request('POST', '/ast/xray', [], [], ['CONTENT_TYPE' => 'application/json'], (string) json_encode(['code' => $code]));
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame(200, $client->getResponse()->getStatusCode());
     }
 
     public function test_it_shares_code_once_per_content(): void
@@ -158,12 +149,12 @@ class AstControllerTest extends WebTestCase
         $code = '<?php $shared = ' . random_int(1, PHP_INT_MAX) . ';';
 
         $first = self::share($client, $code);
-        static::assertSame(200, $client->getResponse()->getStatusCode());
-        static::assertSame($code, $first['code']);
-        static::assertSame('/ast/' . $first['idHash'], $first['url']);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame($code, $first['code']);
+        self::assertSame('/ast/' . $first['idHash'], $first['url']);
 
         $second = self::share($client, $code);
-        static::assertSame($first['idHash'], $second['idHash']);
+        self::assertSame($first['idHash'], $second['idHash']);
     }
 
     public function test_it_adds_the_opening_tag_when_sharing(): void
@@ -173,7 +164,7 @@ class AstControllerTest extends WebTestCase
 
         $response = self::postJson($client, '/ast/share', ['code' => $code]);
 
-        static::assertSame('<?php ' . $code, $response['code']);
+        self::assertSame('<?php ' . $code, $response['code']);
     }
 
     public function test_it_does_not_share_blank_or_invalid_code(): void
@@ -181,10 +172,10 @@ class AstControllerTest extends WebTestCase
         $client = self::createExplorerClient();
 
         self::postJson($client, '/ast/share', ['code' => '  ']);
-        static::assertSame(400, $client->getResponse()->getStatusCode());
+        self::assertSame(400, $client->getResponse()->getStatusCode());
 
         self::postJson($client, '/ast/share', ['code' => '<?php $a ==== $b;']);
-        static::assertSame(422, $client->getResponse()->getStatusCode());
+        self::assertSame(422, $client->getResponse()->getStatusCode());
     }
 
     /**
@@ -199,19 +190,19 @@ class AstControllerTest extends WebTestCase
         // node 13 of this example is "$b" in "return $a + $b;" in the original explorer
         $client->request('GET', '/ast/' . $idHash . '/13');
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame(200, $client->getResponse()->getStatusCode());
 
         $initial = self::initialData($client);
-        static::assertSame(self::OLD_EXAMPLE, $initial['code']);
-        static::assertSame($idHash, $initial['idHash']);
-        static::assertSame(13, $initial['activeNodeId']);
+        self::assertSame(self::OLD_EXAMPLE, $initial['code']);
+        self::assertSame($idHash, $initial['idHash']);
+        self::assertSame(13, $initial['activeNodeId']);
 
         $nodes = self::initialNodes($client);
         $node = $nodes[13 - 1];
-        static::assertSame('Expr\Variable', $node[0]);
-        static::assertSame([['name', '"b"']], $node[4]);
-        static::assertSame('PhpParser\Node\Expr\BinaryOp\Plus', $node[5]);
-        static::assertSame('Expr\BinaryOp\Plus', $nodes[$node[3]][0]);
+        self::assertSame('Expr\Variable', $node[0]);
+        self::assertSame([['name', '"b"']], $node[4]);
+        self::assertSame(\PhpParser\Node\Expr\BinaryOp\Plus::class, $node[5]);
+        self::assertSame('Expr\BinaryOp\Plus', $nodes[$node[3]][0]);
     }
 
     /**
@@ -223,9 +214,9 @@ class AstControllerTest extends WebTestCase
         $code = "function add(int \$a, int \$b): int\n{\n    return \$a + \$b;\n}\n// " . random_int(1, PHP_INT_MAX);
 
         /** @var EntityManagerInterface $em */
-        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em = self::getContainer()->get(EntityManagerInterface::class);
         /** @var Hashids $hashids */
-        $hashids = static::getContainer()->get(Hashids::class);
+        $hashids = self::getContainer()->get(Hashids::class);
 
         $astRun = new AstRun($code);
         $em->persist($astRun);
@@ -237,12 +228,12 @@ class AstControllerTest extends WebTestCase
         // node 13 of this example is "$b" in "return $a + $b;" in the original explorer
         $client->request('GET', '/ast/' . $idHash . '/13');
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
-        static::assertSame('<?php ' . $code, self::initialData($client)['code']);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame('<?php ' . $code, self::initialData($client)['code']);
 
         $node = self::initialNodes($client)[13 - 1];
-        static::assertSame('Expr\Variable', $node[0]);
-        static::assertSame([['name', '"b"']], $node[4]);
+        self::assertSame('Expr\Variable', $node[0]);
+        self::assertSame([['name', '"b"']], $node[4]);
     }
 
     public function test_shared_code_can_not_break_out_of_the_initial_data(): void
@@ -254,8 +245,8 @@ class AstControllerTest extends WebTestCase
         $client->request('GET', '/ast/' . $idHash);
 
         $html = (string) $client->getResponse()->getContent();
-        static::assertStringNotContainsString('<!--<script>', $html);
-        static::assertSame($code, self::initialData($client)['code']);
+        self::assertStringNotContainsString('<!--<script>', $html);
+        self::assertSame($code, self::initialData($client)['code']);
     }
 
     public function test_it_shows_shared_code_without_a_pinned_node(): void
@@ -265,8 +256,8 @@ class AstControllerTest extends WebTestCase
 
         $client->request('GET', '/ast/' . $idHash);
 
-        static::assertSame(200, $client->getResponse()->getStatusCode());
-        static::assertNull(self::initialData($client)['activeNodeId']);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertNull(self::initialData($client)['activeNodeId']);
     }
 
     public function test_it_returns_404_for_unknown_links(): void
@@ -275,14 +266,14 @@ class AstControllerTest extends WebTestCase
 
         $client->request('GET', '/ast/unknown-hash/1');
 
-        static::assertSame(404, $client->getResponse()->getStatusCode());
+        self::assertSame(404, $client->getResponse()->getStatusCode());
     }
 
     private static function createExplorerClient(): KernelBrowser
     {
         self::ensureKernelShutdown();
 
-        return static::createClient();
+        return self::createClient();
     }
 
     /**

@@ -43,9 +43,9 @@ use Doctrine\ORM\EntityManagerInterface;
  * Copies the numbers of a run's JSON log into columns, so Explore ranks runs with plain indexed queries.
  * The caller flushes.
  */
-final class ExampleStatsUpdater
+final readonly class ExampleStatsUpdater
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
+    public function __construct(private EntityManagerInterface $entityManager)
     {
     }
 

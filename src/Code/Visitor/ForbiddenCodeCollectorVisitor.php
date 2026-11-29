@@ -43,7 +43,7 @@ use PhpParser\NodeVisitorAbstract;
 
 final class ForbiddenCodeCollectorVisitor extends NodeVisitorAbstract
 {
-    private const INCLUDE_TYPE_MAP = [
+    private const array INCLUDE_TYPE_MAP = [
         Node\Expr\Include_::TYPE_INCLUDE => 'include',
         Node\Expr\Include_::TYPE_INCLUDE_ONCE => 'include_once',
         Node\Expr\Include_::TYPE_REQUIRE => 'require',

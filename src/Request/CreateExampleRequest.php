@@ -52,7 +52,7 @@ class CreateExampleRequest
     public const MAX_CODE_LENGTH = 10_000;
 
     public const MAX_CONFIG_LENGTH = 5_000;
-    private const INFECTION_COMMIT_GROUP = 'InfectionCommit';
+    private const string INFECTION_COMMIT_GROUP = 'InfectionCommit';
 
     /** @var string|null */
     #[AppAssert\ValidPhpCode]

@@ -79,14 +79,11 @@ final class RunStatsTest extends TestCase
         self::assertSame(1, $stats->notCovered);
         self::assertSame(66.67, $stats->msi);
         self::assertSame(72.73, $stats->coveredMsi);
-        self::assertSame(
-            [
-                'Plus' => [2, 1, 1, 0],
-                'Minus' => [4, 0, 1, 0],
-                'LogicalAnd' => [0, 2, 0, 1],
-            ],
-            self::countsOf($stats->mutators),
-        );
+        self::assertSame([
+            'Plus' => [2, 1, 1, 0],
+            'Minus' => [4, 0, 1, 0],
+            'LogicalAnd' => [0, 2, 0, 1],
+        ], self::countsOf($stats->mutators));
     }
 
     public function test_it_reads_integer_scores_and_defaults_missing_numbers_to_zero(): void

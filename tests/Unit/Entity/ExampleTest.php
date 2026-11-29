@@ -46,18 +46,12 @@ final class ExampleTest extends TestCase
 {
     public function test_a_run_without_static_analysis_keeps_its_hash(): void
     {
-        self::assertSame(
-            md5('codetest{}0.35.613.4.18.5.0'),
-            Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0'),
-        );
+        self::assertSame(md5('codetest{}0.35.613.4.18.5.0'), Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0'));
     }
 
     public function test_static_analysis_and_its_version_make_another_run(): void
     {
-        self::assertSame(
-            md5('codetest{}0.35.613.4.18.5.0mago1.56.3'),
-            Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0', StaticAnalysisTool::Mago, '1.56.3'),
-        );
+        self::assertSame(md5('codetest{}0.35.613.4.18.5.0mago1.56.3'), Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0', StaticAnalysisTool::Mago, '1.56.3'));
     }
 
     public function test_it_records_the_static_analysis_of_the_run(): void
@@ -66,10 +60,7 @@ final class ExampleTest extends TestCase
 
         self::assertSame(StaticAnalysisTool::Mago, $example->getStaticAnalysisTool());
         self::assertSame('1.56.3', $example->getStaticAnalysisToolVersion());
-        self::assertSame(
-            Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0', StaticAnalysisTool::Mago, '1.56.3'),
-            $example->getInputHash(),
-        );
+        self::assertSame(Example::hashInput('code', 'test', '{}', '0.35.6', '13.4.1', '8.5.0', StaticAnalysisTool::Mago, '1.56.3'), $example->getInputHash());
     }
 
     public function test_a_static_analysis_tool_needs_its_version(): void

@@ -60,22 +60,13 @@ class Runner
     // the PHPStan PHAR of the Docker image, see the phpstan stage of the Dockerfile
     public const CURRENT_PHPSTAN_VERSION = '2.3.1';
 
-    private const PROCESS_TIMEOUT_SEC = 30;
+    private const int PROCESS_TIMEOUT_SEC = 30;
     // Infection starts PHPStan once per escaped mutant, one after the other: on the droplet
     // a handful of escaped mutants take longer than 30 seconds
-    private const PHPSTAN_PROCESS_TIMEOUT_SEC = 90;
+    private const int PHPSTAN_PROCESS_TIMEOUT_SEC = 90;
 
-    private Filesystem $filesystem;
-
-    private ClassesExtractor $classesExtractor;
-
-    public function __construct(
-        Filesystem $filesystem,
-        ClassesExtractor $classesExtractor,
-        private readonly InfectionSourceBuilder $infectionSourceBuilder,
-    ) {
-        $this->filesystem = $filesystem;
-        $this->classesExtractor = $classesExtractor;
+    public function __construct(private readonly Filesystem $filesystem, private readonly ClassesExtractor $classesExtractor, private readonly InfectionSourceBuilder $infectionSourceBuilder)
+    {
     }
 
     public function run(
@@ -156,7 +147,7 @@ class Runner
                 $process->getOutput() . $process->getErrorOutput(),
                 file_exists($infectionJsonLogPath) ? (string) file_get_contents($infectionJsonLogPath) : null
             );
-        } catch (ProcessTimedOutException $e) {
+        } catch (ProcessTimedOutException) {
             return RunResult::fromError(
                 sprintf(
                     'Infection process exceeded the timeout of %d seconds. Please check your code or report an issue',

@@ -37,15 +37,10 @@ namespace App\Code\Validator;
 
 use function sprintf;
 
-final class Error
+final readonly class Error
 {
-    private string $message;
-    private int $line;
-
-    private function __construct(string $message, int $line)
+    private function __construct(private string $message, private int $line)
     {
-        $this->message = $message;
-        $this->line = $line;
     }
 
     public static function forbiddenFunction(string $function, int $line): self

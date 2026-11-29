@@ -197,10 +197,7 @@ final class ExploreControllerTest extends WebTestCase
         $form = $crawler->filter('form.mutator-filter');
         self::assertSame('/explore', $form->attr('action'));
         self::assertSame('mutants', $form->filter('input[name="sort"]')->attr('value'));
-        self::assertSame(
-            ['All mutators', 'Alpha (1 run)', 'Beta (1 run)', 'Delta (1 run)', 'Epsilon (1 run)', 'Eta (1 run)', 'Gamma (1 run)', 'Iota (1 run)', 'Minus (1 run)', 'Plus (2 runs)', 'Theta (1 run)', 'Zeta (3 runs)'],
-            $form->filter('select[name="escaped"] option')->each(static fn (Crawler $node): string => $node->text()),
-        );
+        self::assertSame(['All mutators', 'Alpha (1 run)', 'Beta (1 run)', 'Delta (1 run)', 'Epsilon (1 run)', 'Eta (1 run)', 'Gamma (1 run)', 'Iota (1 run)', 'Minus (1 run)', 'Plus (2 runs)', 'Theta (1 run)', 'Zeta (3 runs)'], $form->filter('select[name="escaped"] option')->each(static fn (Crawler $node): string => $node->text()));
         self::assertSame('', $form->filter('option')->first()->attr('value'));
         self::assertSame('Zeta', $form->filter('option')->last()->attr('value'));
         self::assertCount(0, $form->filter('option[selected]'));

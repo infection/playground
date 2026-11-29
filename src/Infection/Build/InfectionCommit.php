@@ -46,7 +46,7 @@ use Webmozart\Assert\Assert;
  */
 final readonly class InfectionCommit
 {
-    public const REPOSITORY = 'infection/infection';
+    public const string REPOSITORY = 'infection/infection';
 
     public function __construct(
         public string $sha,

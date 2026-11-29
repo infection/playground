@@ -66,6 +66,7 @@ declare(strict_types=1);
 
 namespace App\PhpParser\XRay;
 
+use function array_all;
 use function array_map;
 use function array_values;
 use function count;
@@ -114,9 +115,9 @@ use function strlen;
 final class XRayBuilder
 {
     // the tooltip shortens values further, the details panel shows them up to this length
-    private const MAX_SCALAR_LENGTH = 1000;
+    private const int MAX_SCALAR_LENGTH = 1000;
 
-    private const MODIFIERS = [
+    private const array MODIFIERS = [
         Modifiers::PUBLIC => 'MODIFIER_PUBLIC',
         Modifiers::PROTECTED => 'MODIFIER_PROTECTED',
         Modifiers::PRIVATE => 'MODIFIER_PRIVATE',
@@ -129,7 +130,7 @@ final class XRayBuilder
         Modifiers::PRIVATE_SET => 'MODIFIER_PRIVATE_SET',
     ];
 
-    private Parser $parser;
+    private readonly Parser $parser;
 
     /**
      * @var list<array{string, int, int, int, list<array{string, int|string|list<int|string>}>, string}>
@@ -142,9 +143,9 @@ final class XRayBuilder
     private array $indexByObjectId = [];
 
     public function __construct(
-        private MutatorTargetNodeResolver $mutatorTargetNodeResolver,
+        private readonly MutatorTargetNodeResolver $mutatorTargetNodeResolver,
     ) {
-        $this->parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $this->parser = new ParserFactory()->createForNewestSupportedVersion();
     }
 
     /**
@@ -304,13 +305,7 @@ final class XRayBuilder
      */
     private static function isScalarList(array $items): bool
     {
-        foreach ($items as $item) {
-            if (!is_scalar($item)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($items, static fn ($item) => is_scalar($item));
     }
 
     private static function kind(Node $node): string

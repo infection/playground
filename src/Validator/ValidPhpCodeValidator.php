@@ -46,11 +46,8 @@ use Webmozart\Assert\Assert;
 
 class ValidPhpCodeValidator extends ConstraintValidator
 {
-    private CodeValidator $codeValidator;
-
-    public function __construct(CodeValidator $codeValidator)
+    public function __construct(private readonly CodeValidator $codeValidator)
     {
-        $this->codeValidator = $codeValidator;
     }
 
     public function validate(mixed $phpCode, Constraint $constraint): void
@@ -68,9 +65,7 @@ class ValidPhpCodeValidator extends ConstraintValidator
 
         if (count($errors) > 0) {
             $errorMessages = array_map(
-                static function (Error $error): string {
-                    return $error->getMessage();
-                },
+                static fn (Error $error): string => $error->getMessage(),
                 $errors
             );
 

@@ -61,14 +61,14 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 class ExploreController extends AbstractController
 {
-    private const PAGE_SIZE = 20;
+    private const int PAGE_SIZE = 20;
 
-    private const LEADERBOARD_SIZE = 6;
+    private const int LEADERBOARD_SIZE = 6;
 
     /**
      * A mutator needs this many mutants over all runs to be on the leaderboard, so one run cannot top it.
      */
-    private const LEADERBOARD_MIN_MUTANTS = 10;
+    private const int LEADERBOARD_MIN_MUTANTS = 10;
 
     public function __construct(
         private readonly ExploreRepository $exploreRepository,

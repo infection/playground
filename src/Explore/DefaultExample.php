@@ -43,7 +43,7 @@ use function preg_replace;
  */
 final class DefaultExample
 {
-    public const CODE = <<<'PHP'
+    public const string CODE = <<<'PHP'
 <?php
 
 declare(strict_types=1);
@@ -59,7 +59,7 @@ class SourceClass
 }
 PHP;
 
-    public const TEST = <<<'PHP'
+    public const string TEST = <<<'PHP'
 <?php
 
 declare(strict_types=1);
@@ -82,7 +82,7 @@ class SourceClassTest extends TestCase
 }
 PHP;
 
-    public const CONFIG = <<<'JSON'
+    public const string CONFIG = <<<'JSON'
 {
     "mutators": {
         "@default": true

@@ -42,15 +42,10 @@ use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\Parser;
 use PhpParser\PrettyPrinter\Standard;
 
-final class CodeSanitizer
+final readonly class CodeSanitizer
 {
-    private Parser $parser;
-    private Standard $prettyPrinter;
-
-    public function __construct(Parser $parser, Standard $prettyPrinter)
+    public function __construct(private Parser $parser, private Standard $prettyPrinter)
     {
-        $this->parser = $parser;
-        $this->prettyPrinter = $prettyPrinter;
     }
 
     public function sanitize(string $originalPhpCode): string

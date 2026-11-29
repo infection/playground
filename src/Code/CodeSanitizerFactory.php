@@ -42,7 +42,7 @@ final class CodeSanitizerFactory
 {
     public static function create(): CodeSanitizer
     {
-        $parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $parser = new ParserFactory()->createForNewestSupportedVersion();
 
         return new CodeSanitizer($parser, new Standard());
     }

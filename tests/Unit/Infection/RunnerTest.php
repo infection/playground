@@ -48,13 +48,13 @@ use Symfony\Component\Filesystem\Filesystem;
 
 final class RunnerTest extends TestCase
 {
-    private const ID_HASH = '_runner-test';
+    private const string ID_HASH = '_runner-test';
 
-    private const SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
+    private const string SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
 
     protected function tearDown(): void
     {
-        (new Filesystem())->remove(__DIR__ . '/../../../infection-builds/' . self::ID_HASH);
+        new Filesystem()->remove(__DIR__ . '/../../../infection-builds/' . self::ID_HASH);
     }
 
     public function test_it_reports_a_commit_of_infection_that_cannot_be_built(): void
@@ -64,10 +64,7 @@ final class RunnerTest extends TestCase
 
         $result = $this->createRunner($sourceBuilder)->run(self::ID_HASH, '<?php class SourceClass {}', '<?php', '{}', null, new InfectionCommit(self::SHA));
 
-        self::assertSame(
-            'Infection could not be built from commit dbc3013fc473271b4bd86f5ec103702a19d86e83. The sources of the commit could not be downloaded. Run again to retry.',
-            $result->getAnsiOutput(),
-        );
+        self::assertSame('Infection could not be built from commit dbc3013fc473271b4bd86f5ec103702a19d86e83. The sources of the commit could not be downloaded. Run again to retry.', $result->getAnsiOutput());
         self::assertNull($result->getJsonLog());
         self::assertTrue($result->isBuildFailure());
     }

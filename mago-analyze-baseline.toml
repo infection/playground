@@ -13,36 +13,6 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 4
 
 [[issues]]
-file = "src/Code/Validator/CodeValidator.php"
-code = "missing-constant-type"
-message = "Class constant `FORBIDDEN_FUNCTIONS` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Code/Visitor/ForbiddenCodeCollectorVisitor.php"
-code = "missing-constant-type"
-message = "Class constant `INCLUDE_TYPE_MAP` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Code/Visitor/ReplaceNamespaceVisitor.php"
-code = "missing-property-type"
-message = "Property `$desiredNamespaceName` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Command/BackfillExampleStatsCommand.php"
-code = "missing-constant-type"
-message = "Class constant `BATCH_SIZE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Command/BackfillExampleStatsCommand.php"
-code = "missing-constant-type"
-message = "Class constant `FIRST_ID_BEFORE_ALL` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "src/Controller/AstController.php"
 code = "missing-constant-type"
 message = "Class constant `MAX_CODE_LENGTH` is missing a type hint."
@@ -70,24 +40,6 @@ count = 1
 file = "src/Controller/AstController.php"
 code = "unhandled-thrown-type"
 message = 'Potentially unhandled exception `Doctrine\ORM\OptimisticLockException` in `App\Controller\AstController::display`.'
-count = 1
-
-[[issues]]
-file = "src/Controller/ExploreController.php"
-code = "missing-constant-type"
-message = "Class constant `LEADERBOARD_MIN_MUTANTS` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Controller/ExploreController.php"
-code = "missing-constant-type"
-message = "Class constant `LEADERBOARD_SIZE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Controller/ExploreController.php"
-code = "missing-constant-type"
-message = "Class constant `PAGE_SIZE` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -139,57 +91,9 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 2
 
 [[issues]]
-file = "src/Explore/DefaultExample.php"
-code = "missing-constant-type"
-message = "Class constant `CODE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/DefaultExample.php"
-code = "missing-constant-type"
-message = "Class constant `CONFIG` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/DefaultExample.php"
-code = "missing-constant-type"
-message = "Class constant `TEST` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "src/Explore/Ranking.php"
 code = "missing-constant-type"
 message = "Class constant `MIN_MUTANTS` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/RunStats.php"
-code = "missing-constant-type"
-message = "Class constant `LOG_LISTS` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/RunStats.php"
-code = "missing-constant-type"
-message = "Class constant `STATUS_ESCAPED` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/RunStats.php"
-code = "missing-constant-type"
-message = "Class constant `STATUS_KILLED` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/RunStats.php"
-code = "missing-constant-type"
-message = "Class constant `STATUS_NOT_COVERED` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Explore/RunStats.php"
-code = "missing-constant-type"
-message = "Class constant `STATUS_TIMED_OUT` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -203,12 +107,6 @@ file = "src/Explore/RunStats.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
 count = 2
-
-[[issues]]
-file = "src/Form/CreateExampleType.php"
-code = "missing-property-type"
-message = "Property `$urlGenerator` is missing a type hint."
-count = 1
 
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
@@ -553,30 +451,6 @@ message = "A value with a less specific type `mixed` is being assigned to proper
 count = 1
 
 [[issues]]
-file = "src/Infection/Build/InfectionCommit.php"
-code = "missing-constant-type"
-message = "Class constant `REPOSITORY` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionCommitResolver.php"
-code = "missing-constant-type"
-message = "Class constant `API_URL` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionCommitResolver.php"
-code = "missing-constant-type"
-message = "Class constant `DEFAULT_BRANCH` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionCommitResolver.php"
-code = "missing-constant-type"
-message = "Class constant `REFERENCE_REGEX` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "src/Infection/Build/InfectionCommitResolver.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
@@ -615,30 +489,6 @@ count = 1
 [[issues]]
 file = "src/Infection/Build/InfectionSourceBuilder.php"
 code = "missing-constant-type"
-message = "Class constant `ARCHIVE_URL` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionSourceBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `COMPOSER_TIMEOUT_SEC` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionSourceBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `DOWNLOAD_TIMEOUT_SEC` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionSourceBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `IN_USE_SEC` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Build/InfectionSourceBuilder.php"
-code = "missing-constant-type"
 message = "Class constant `MAX_BUILDS` is missing a type hint."
 count = 1
 
@@ -668,62 +518,8 @@ count = 1
 
 [[issues]]
 file = "src/Infection/ConfigBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `MAGO_PATH` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ConfigBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `NAMESPACE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ConfigBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `PHPSTAN_PATH` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ConfigBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `PHPSTAN_TIMEOUT` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ConfigBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `TIMEOUT` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ConfigBuilder.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Infection/ProcessEnvironment.php"
-code = "missing-constant-type"
-message = "Class constant `INHERITED_ENVIRONMENT_VARIABLES` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ProcessEnvironment.php"
-code = "missing-constant-type"
-message = "Class constant `SANDBOX_INI_DIR` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/ProcessEnvironment.php"
-code = "missing-constant-type"
-message = "Class constant `SANDBOX_INI_FILE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/RequestTimeLimit.php"
-code = "missing-constant-type"
-message = "Class constant `MARGIN_SEC` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -758,18 +554,6 @@ count = 1
 
 [[issues]]
 file = "src/Infection/Runner.php"
-code = "missing-constant-type"
-message = "Class constant `PHPSTAN_PROCESS_TIMEOUT_SEC` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Runner.php"
-code = "missing-constant-type"
-message = "Class constant `PROCESS_TIMEOUT_SEC` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Infection/Runner.php"
 code = "unhandled-thrown-type"
 message = 'Potentially unhandled exception `RuntimeException` in `App\Infection\Runner::run`.'
 count = 1
@@ -800,21 +584,9 @@ count = 2
 
 [[issues]]
 file = "src/PhpParser/XRay/XRayBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `MAX_SCALAR_LENGTH` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/PhpParser/XRay/XRayBuilder.php"
-code = "missing-constant-type"
-message = "Class constant `MODIFIERS` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/PhpParser/XRay/XRayBuilder.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
+count = 2
 
 [[issues]]
 file = "src/Repository/ExploreRepository.php"
@@ -838,12 +610,6 @@ count = 1
 file = "src/Repository/ExploreRepository.php"
 code = "unhandled-thrown-type"
 message = 'Potentially unhandled exception `Doctrine\ORM\NonUniqueResultException` in `App\Repository\ExploreRepository::median`.'
-count = 1
-
-[[issues]]
-file = "src/Request/CreateExampleRequest.php"
-code = "missing-constant-type"
-message = "Class constant `INFECTION_COMMIT_GROUP` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -901,12 +667,6 @@ message = 'Parameter #1 of `App\Validator\ValidPhpCodeValidator::validate()` is 
 count = 1
 
 [[issues]]
-file = "tests/Functional/Controller/AstControllerTest.php"
-code = "missing-constant-type"
-message = "Class constant `OLD_EXAMPLE` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "tests/Functional/Controller/PlaygroundControllerTest.php"
 code = "possibly-undefined-int-array-index"
 message = "Possibly undefined array index accessed on `array<int, int>|array{}`."
@@ -928,18 +688,6 @@ count = 1
 file = "tests/Unit/AutoReview/DockerfileDownloadPermissionsTest.php"
 code = "reference-to-undefined-variable"
 message = "Reference created from a previously undefined variable `$stageMatches`."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Code/ClassesExtractor/LineMapBuilderTest.php"
-code = "missing-constant-type"
-message = "Class constant `CODE` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Code/CodeSanitizerTest.php"
-code = "missing-property-type"
-message = "Property `$codeSanitizer` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -973,57 +721,15 @@ message = "Argument type mismatch for argument #2 of `preg_grep`: expected `arra
 count = 1
 
 [[issues]]
-file = "tests/Unit/Infection/Build/InfectionCommitResolverTest.php"
-code = "missing-constant-type"
-message = "Class constant `API_URL` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionCommitResolverTest.php"
-code = "missing-constant-type"
-message = "Class constant `HEAD_SHA` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionCommitResolverTest.php"
-code = "missing-constant-type"
-message = "Class constant `OLDER_SHA` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "tests/Unit/Infection/Build/InfectionCommitTest.php"
 code = "deprecated-method"
 message = 'Call to deprecated method: `PHPUnit\Framework\TestCase::expectExceptionMessage`.'
 count = 2
 
 [[issues]]
-file = "tests/Unit/Infection/Build/InfectionCommitTest.php"
-code = "missing-constant-type"
-message = "Class constant `SHA` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "tests/Unit/Infection/Build/InfectionSourceBuilderTest.php"
 code = "deprecated-method"
 message = 'Call to deprecated method: `PHPUnit\Framework\TestCase::expectExceptionMessage`.'
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionSourceBuilderTest.php"
-code = "missing-constant-type"
-message = "Class constant `COMPOSER` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionSourceBuilderTest.php"
-code = "missing-constant-type"
-message = "Class constant `FAILING_COMPOSER` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionSourceBuilderTest.php"
-code = "missing-constant-type"
-message = "Class constant `SHA` is missing a type hint."
 count = 1
 
 [[issues]]
@@ -1057,25 +763,7 @@ message = "Invalid type for property `$originalTimeLimit`: expected `string`, bu
 count = 1
 
 [[issues]]
-file = "tests/Unit/Infection/RunnerTest.php"
-code = "missing-constant-type"
-message = "Class constant `ID_HASH` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/RunnerTest.php"
-code = "missing-constant-type"
-message = "Class constant `SHA` is missing a type hint."
-count = 1
-
-[[issues]]
 file = "tests/Unit/Validator/ValidInfectionCommitLinkValidatorTest.php"
 code = "deprecated-method"
 message = 'Call to deprecated method: `PHPUnit\Framework\TestCase::expectExceptionMessage`.'
 count = 3
-
-[[issues]]
-file = "tests/Unit/Validator/ValidInfectionCommitLinkValidatorTest.php"
-code = "missing-constant-type"
-message = "Class constant `LINK` is missing a type hint."
-count = 1

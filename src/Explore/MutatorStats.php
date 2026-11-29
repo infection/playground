@@ -35,13 +35,13 @@ declare(strict_types=1);
 
 namespace App\Explore;
 
-final class MutatorStats
+final readonly class MutatorStats
 {
     public function __construct(
-        public readonly int $killed = 0,
-        public readonly int $escaped = 0,
-        public readonly int $timedOut = 0,
-        public readonly int $notCovered = 0,
+        public int $killed = 0,
+        public int $escaped = 0,
+        public int $timedOut = 0,
+        public int $notCovered = 0,
     ) {
     }
 

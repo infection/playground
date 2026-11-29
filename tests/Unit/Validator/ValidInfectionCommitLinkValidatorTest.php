@@ -52,7 +52,7 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
  */
 final class ValidInfectionCommitLinkValidatorTest extends ConstraintValidatorTestCase
 {
-    private const LINK = 'https://github.com/infection/infection/pull/3717';
+    private const string LINK = 'https://github.com/infection/infection/pull/3717';
 
     public function test_a_valid_link_puts_the_commit_on_the_request(): void
     {

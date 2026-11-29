@@ -68,9 +68,9 @@ class AstController extends AbstractController
     public const MAX_CODE_LENGTH = 20_000;
 
     public function __construct(
-        private Hashids $hashids,
-        private AstRunRepository $astRunRepository,
-        private XRayBuilder $xRayBuilder,
+        private readonly Hashids $hashids,
+        private readonly AstRunRepository $astRunRepository,
+        private readonly XRayBuilder $xRayBuilder,
     ) {
     }
 

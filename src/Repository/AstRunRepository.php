@@ -39,7 +39,7 @@ use App\Entity\AstRun;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 
-final class AstRunRepository
+final readonly class AstRunRepository
 {
     /**
      * @var EntityRepository<AstRun>

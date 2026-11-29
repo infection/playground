@@ -48,16 +48,16 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * Fills the stats columns of the runs made before they existed. Safe to run again: it recomputes them.
  */
 #[AsCommand(name: 'app:example:backfill-stats', description: 'Copy the numbers of every run\'s JSON log into the stats columns used by Explore')]
-final class BackfillExampleStatsCommand
+final readonly class BackfillExampleStatsCommand
 {
-    private const BATCH_SIZE = 50;
+    private const int BATCH_SIZE = 50;
 
     // ids start at 1: the first batch starts after it
-    private const FIRST_ID_BEFORE_ALL = 0;
+    private const int FIRST_ID_BEFORE_ALL = 0;
 
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
-        private readonly ExampleStatsUpdater $exampleStatsUpdater,
+        private EntityManagerInterface $entityManager,
+        private ExampleStatsUpdater $exampleStatsUpdater,
     ) {
     }
 

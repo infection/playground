@@ -40,14 +40,8 @@ use PhpParser\NodeVisitorAbstract;
 
 final class ReplaceNamespaceVisitor extends NodeVisitorAbstract
 {
-    /**
-     * @var string
-     */
-    private $desiredNamespaceName;
-
-    public function __construct(string $desiredNamespaceName)
+    public function __construct(private readonly string $desiredNamespaceName)
     {
-        $this->desiredNamespaceName = $desiredNamespaceName;
     }
 
     public function enterNode(Node $node): ?Node

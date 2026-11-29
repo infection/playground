@@ -62,30 +62,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class PlaygroundController extends AbstractController
 {
-    private Hashids $hashids;
-
-    private Runner $infectionRunner;
-
-    private CodeSanitizer $codeSanitizer;
-
-    private ConfigBuilder $configBuilder;
-
-    private ExampleRepository $exampleRepository;
-
-    public function __construct(
-        Hashids $hashids,
-        Runner $infectionRunner,
-        CodeSanitizer $codeSanitizer,
-        ConfigBuilder $configBuilder,
-        ExampleRepository $exampleRepository,
-        private readonly LineMapBuilder $lineMapBuilder,
-        private readonly ExampleStatsUpdater $exampleStatsUpdater,
-    ) {
-        $this->hashids = $hashids;
-        $this->infectionRunner = $infectionRunner;
-        $this->codeSanitizer = $codeSanitizer;
-        $this->configBuilder = $configBuilder;
-        $this->exampleRepository = $exampleRepository;
+    public function __construct(private readonly Hashids $hashids, private readonly Runner $infectionRunner, private readonly CodeSanitizer $codeSanitizer, private readonly ConfigBuilder $configBuilder, private readonly ExampleRepository $exampleRepository, private readonly LineMapBuilder $lineMapBuilder, private readonly ExampleStatsUpdater $exampleStatsUpdater)
+    {
     }
 
     #[Route('/', name: 'playground_index')]
