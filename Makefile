@@ -5,6 +5,7 @@ PHPSTAN=vendor/bin/phpstan
 PHPSTAN_ARGS=analyse -c phpstan.dist.neon --memory-limit=1G
 TWIGSTAN=vendor/bin/twigstan
 MAGO=vendor/bin/mago
+RECTOR=vendor/bin/rector
 INFECTION=php -d memory_limit=1G vendor/bin/infection
 INFECTION_THREADS ?= 4
 
@@ -19,14 +20,21 @@ CI ?=
 DOCKER_PHP=docker compose exec $(if $(CI),-T,) php
 
 #style checks / static analysis
-.PHONY: analyze cs-fix cs-check phpstan mago-analyze mago-analyze-baseline twigstan twig-lint twig-fmt twig-fmt-check validate tests schema-validate
-analyze: cs-check phpstan mago-analyze twigstan twig-lint twig-fmt-check validate schema-validate tests
+.PHONY: analyze cs-fix cs-check rector rector-check phpstan mago-analyze mago-analyze-baseline twigstan twig-lint twig-fmt twig-fmt-check validate tests schema-validate
+analyze: cs-check rector-check phpstan mago-analyze twigstan twig-lint twig-fmt-check validate schema-validate tests
 
 cs-fix: prerequisites
 	$(PHP-CS-FIXER) fix -v --allow-risky=yes
 
 cs-check: prerequisites
 	$(PHP-CS-FIXER) fix -v --dry-run --stop-on-violation --allow-risky=yes
+
+rector: prerequisites
+	$(RECTOR) process
+
+rector-check: prerequisites
+	$(RECTOR) validate-config
+	$(RECTOR) process --dry-run
 
 phpstan: prerequisites
 	$(PHPSTAN) $(PHPSTAN_ARGS)
