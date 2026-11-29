@@ -66,9 +66,7 @@ final class CodeValidatorTest extends TestCase
         $errors = $this->codeValidator->validate($phpCode);
 
         $actualErrorMessages = array_map(
-            static function (Error $error): string {
-                return $error->getMessage();
-            },
+            static fn (Error $error): string => $error->getMessage(),
             $errors
         );
 

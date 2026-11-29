@@ -43,7 +43,7 @@ final class PhpParser4PrinterTest extends TestCase
 {
     public function test_it_prints_an_if_in_an_else_in_a_block_like_php_parser_4(): void
     {
-        $stmts = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php if ($a) { a(); } else { if ($b) { b(); } }');
+        $stmts = new ParserFactory()->createForNewestSupportedVersion()->parse('<?php if ($a) { a(); } else { if ($b) { b(); } }');
 
         self::assertNotNull($stmts);
         self::assertSame(<<<'PHP'
@@ -54,6 +54,6 @@ final class PhpParser4PrinterTest extends TestCase
                     b();
                 }
             }
-            PHP, (new PhpParser4Printer())->prettyPrint($stmts));
+            PHP, new PhpParser4Printer()->prettyPrint($stmts));
     }
 }

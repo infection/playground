@@ -46,7 +46,7 @@ use function sprintf;
 /**
  * Names a run by what it tests: the first class and its first method.
  */
-final class RunSubject
+final readonly class RunSubject
 {
     private Parser $parser;
 
@@ -54,7 +54,7 @@ final class RunSubject
 
     public function __construct()
     {
-        $this->parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $this->parser = new ParserFactory()->createForNewestSupportedVersion();
         $this->nodeFinder = new NodeFinder();
     }
 

@@ -63,15 +63,15 @@ use function trim;
  */
 class InfectionCommitResolver
 {
-    private const API_URL = 'https://api.github.com/repos/' . InfectionCommit::REPOSITORY;
+    private const string API_URL = 'https://api.github.com/repos/' . InfectionCommit::REPOSITORY;
 
-    private const DEFAULT_BRANCH = 'master';
+    private const string DEFAULT_BRANCH = 'master';
 
     // https://github.com/infection/infection/pull/3717, its /files, /commits or /commits/<sha> (or /changes/<sha>),
     // https://github.com/infection/infection/commit/<sha>, or only the number of the pull request.
     // "(?|" numbers the groups of each alternative from the same number: they all set the named groups.
     // The number of a pull request fits the INT column of Example
-    private const REFERENCE_REGEX = '~^(?|
+    private const string REFERENCE_REGEX = '~^(?|
         \#?(?<pullRequest>[1-9]\d{0,8})(?<sha>)
         |(?:https?://)?(?:www\.)?github\.com/infection/infection/pull/(?<pullRequest>[1-9]\d{0,8})(?:/(?:commits|changes|files)/(?<sha>[0-9a-f]{7,40})|/[a-z]+)?/?(?:[?\#].*)?
         |(?:https?://)?(?:www\.)?github\.com/infection/infection/commit/(?<pullRequest>)(?<sha>[0-9a-f]{7,40})/?(?:[?\#].*)?

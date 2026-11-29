@@ -46,10 +46,10 @@ use PhpParser\NodeTraverser;
 use PhpParser\Parser;
 use PhpParser\ParserFactory;
 
-final class CodeValidator
+final readonly class CodeValidator
 {
     // https://stackoverflow.com/questions/3115559/exploitable-php-functions
-    public const FORBIDDEN_FUNCTIONS = [
+    public const array FORBIDDEN_FUNCTIONS = [
         'exec',
         'passthru',
         'system',
@@ -188,7 +188,7 @@ final class CodeValidator
 
     public function __construct()
     {
-        $this->parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $this->parser = new ParserFactory()->createForNewestSupportedVersion();
         $this->errorHandler = new Collecting();
     }
 
@@ -211,9 +211,7 @@ final class CodeValidator
         }
 
         $errors = array_map(
-            static function (PhpParserError $phpParserError): Error {
-                return Error::inSyntax($phpParserError->getMessage(), $phpParserError->getLine());
-            },
+            static fn (PhpParserError $phpParserError): Error => Error::inSyntax($phpParserError->getMessage(), $phpParserError->getLine()),
             $this->errorHandler->getErrors()
         );
 

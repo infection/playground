@@ -53,7 +53,7 @@ use function trim;
  * The class files of a run are not stored: they are printed again, and the printer changed with php-parser 5.
  * The files are printed the ways the runs could have been made, and the one Infection's log matches is used.
  */
-final class LineMapBuilder
+final readonly class LineMapBuilder
 {
     /**
      * @var list<ClassesExtractor> the current printing first: it is kept when the log matches several

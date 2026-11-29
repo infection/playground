@@ -39,7 +39,7 @@ use App\Entity\Example;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 
-final class ExampleRepository
+final readonly class ExampleRepository
 {
     /**
      * @var EntityRepository<Example>

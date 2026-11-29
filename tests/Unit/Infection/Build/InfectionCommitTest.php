@@ -41,7 +41,7 @@ use PHPUnit\Framework\TestCase;
 
 final class InfectionCommitTest extends TestCase
 {
-    private const SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
+    private const string SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
 
     public function test_a_commit_of_a_pull_request(): void
     {

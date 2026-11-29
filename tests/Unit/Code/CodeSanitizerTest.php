@@ -43,10 +43,7 @@ use PHPUnit\Framework\TestCase;
 
 final class CodeSanitizerTest extends TestCase
 {
-    /**
-     * @var CodeSanitizer
-     */
-    private $codeSanitizer;
+    private CodeSanitizer $codeSanitizer;
 
     protected function setUp(): void
     {

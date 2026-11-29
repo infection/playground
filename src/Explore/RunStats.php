@@ -49,17 +49,17 @@ use function mb_substr;
  * "Killed" is what Infection counts as detected without a timeout: killed by a test or by static
  * analysis, or errored. With escaped, timed out and not covered it adds up to the mutants the MSI counts.
  */
-final class RunStats
+final readonly class RunStats
 {
-    public const STATUS_KILLED = 'killed';
-    public const STATUS_ESCAPED = 'escaped';
-    public const STATUS_TIMED_OUT = 'timedOut';
-    public const STATUS_NOT_COVERED = 'notCovered';
+    public const string STATUS_KILLED = 'killed';
+    public const string STATUS_ESCAPED = 'escaped';
+    public const string STATUS_TIMED_OUT = 'timedOut';
+    public const string STATUS_NOT_COVERED = 'notCovered';
 
     /**
      * The lists of mutants in the log, by the status they count as.
      */
-    private const LOG_LISTS = [
+    private const array LOG_LISTS = [
         'killed' => self::STATUS_KILLED,
         'killedByStaticAnalysis' => self::STATUS_KILLED,
         'errored' => self::STATUS_KILLED,
@@ -73,14 +73,14 @@ final class RunStats
      * @param array<string, MutatorStats> $mutators mutator name => its mutants
      */
     public function __construct(
-        public readonly int $total,
-        public readonly int $killed,
-        public readonly int $escaped,
-        public readonly int $timedOut,
-        public readonly int $notCovered,
-        public readonly float $msi,
-        public readonly float $coveredMsi,
-        public readonly array $mutators,
+        public int $total,
+        public int $killed,
+        public int $escaped,
+        public int $timedOut,
+        public int $notCovered,
+        public float $msi,
+        public float $coveredMsi,
+        public array $mutators,
     ) {
     }
 

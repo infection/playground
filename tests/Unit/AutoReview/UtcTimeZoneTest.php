@@ -38,10 +38,10 @@ namespace App\Tests\Unit\AutoReview;
 use function date_default_timezone_get;
 use PHPUnit\Framework\TestCase;
 
-class UtcTimeZoneTest extends TestCase
+final class UtcTimeZoneTest extends TestCase
 {
     public function test_the_system_uses_utc_timezone(): void
     {
-        static::assertSame('UTC', date_default_timezone_get());
+        self::assertSame('UTC', date_default_timezone_get());
     }
 }

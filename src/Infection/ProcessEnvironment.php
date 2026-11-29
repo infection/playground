@@ -50,14 +50,14 @@ final class ProcessEnvironment
      * The ini file with disable_functions for the submitted code, see the Dockerfile. PHP does not scan
      * this directory by default: the web server and the tools, e.g. Composer, need curl_multi_exec.
      */
-    public const SANDBOX_INI_DIR = '/usr/local/etc/php/playground.conf.d';
+    public const string SANDBOX_INI_DIR = '/usr/local/etc/php/playground.conf.d';
 
-    private const SANDBOX_INI_FILE = 'playground.ini';
+    private const string SANDBOX_INI_FILE = 'playground.ini';
 
     /**
      * PHP_INI_SCAN_DIR loads the ini files of the app, and the extensions of the image.
      */
-    private const INHERITED_ENVIRONMENT_VARIABLES = [
+    private const array INHERITED_ENVIRONMENT_VARIABLES = [
         'PATH',
         'HOME',
         'LANG',

@@ -57,15 +57,6 @@ class Example
     private int $id;
 
     #[ORM\Column(type: 'text')]
-    private string $code;
-
-    #[ORM\Column(type: 'text')]
-    private string $test;
-
-    #[ORM\Column(type: 'text')]
-    private string $config;
-
-    #[ORM\Column(type: 'text')]
     private string $resultOutput = '';
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -88,12 +79,6 @@ class Example
     // the pull request the commit of Infection was picked from, NULL for a released version or a commit of the default branch
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $infectionPullRequest;
-
-    #[ORM\Column(type: 'string', length: 11, nullable: true)]
-    private ?string $phpunitVersion; // @phpstan-ignore property.unusedType
-
-    #[ORM\Column(type: 'string', length: 12, options: ['default' => '8.1.3'])]
-    private string $phpVersion;
 
     // NULL when the run used no static analysis
     #[ORM\Column(type: 'string', length: 16, nullable: true, enumType: StaticAnalysisTool::class)]
@@ -131,29 +116,28 @@ class Example
     private ?float $coveredMsi = null;
 
     public function __construct(
-        string $code,
-        string $test,
-        string $config,
+        #[ORM\Column(type: 'text')]
+        private string $code,
+        #[ORM\Column(type: 'text')]
+        private string $test,
+        #[ORM\Column(type: 'text')]
+        private string $config,
         string $infectionVersion,
-        string $phpunitVersion,
-        string $phpVersion,
+        #[ORM\Column(type: 'string', length: 11, nullable: true)]
+        private string $phpunitVersion,
+        #[ORM\Column(type: 'string', length: 12, options: ['default' => '8.1.3'])]
+        private string $phpVersion,
         ?StaticAnalysisTool $staticAnalysisTool = null,
         ?string $staticAnalysisToolVersion = null,
         ?int $infectionPullRequest = null,
     ) {
         Assert::same($staticAnalysisTool === null, $staticAnalysisToolVersion === null, 'A static analysis tool and its version go together.');
         Assert::true($infectionPullRequest === null || InfectionCommit::isSha($infectionVersion), 'Only a commit of Infection comes from a pull request.');
-
-        $this->code = $code;
-        $this->test = $test;
-        $this->config = $config;
         $this->infectionVersion = $infectionVersion;
         $this->infectionPullRequest = $infectionPullRequest;
-        $this->phpunitVersion = $phpunitVersion;
-        $this->phpVersion = $phpVersion;
         $this->staticAnalysisTool = $staticAnalysisTool;
         $this->staticAnalysisToolVersion = $staticAnalysisToolVersion;
-        $this->inputHash = self::hashInput($code, $test, $config, $infectionVersion, $phpunitVersion, $phpVersion, $staticAnalysisTool, $staticAnalysisToolVersion);
+        $this->inputHash = self::hashInput($this->code, $this->test, $this->config, $infectionVersion, $this->phpunitVersion, $this->phpVersion, $staticAnalysisTool, $staticAnalysisToolVersion);
     }
 
     public function getId(): int

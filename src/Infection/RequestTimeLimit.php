@@ -46,7 +46,7 @@ use function set_time_limit;
 final class RequestTimeLimit
 {
     // what the request does after what it waits for: saving the result and redirecting
-    private const MARGIN_SEC = 30;
+    private const int MARGIN_SEC = 30;
 
     /**
      * Restarts the count from now, with enough time to wait for $waitSec seconds.

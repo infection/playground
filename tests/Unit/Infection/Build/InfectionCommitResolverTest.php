@@ -52,11 +52,11 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 
 final class InfectionCommitResolverTest extends TestCase
 {
-    private const API_URL = 'https://api.github.com/repos/infection/infection';
+    private const string API_URL = 'https://api.github.com/repos/infection/infection';
 
-    private const HEAD_SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
+    private const string HEAD_SHA = 'dbc3013fc473271b4bd86f5ec103702a19d86e83';
 
-    private const OLDER_SHA = 'c4fbaf5da98747b963977cdeb9d3f8e8d60e1621';
+    private const string OLDER_SHA = 'c4fbaf5da98747b963977cdeb9d3f8e8d60e1621';
 
     /**
      * @return Generator<string, array{string}>
@@ -140,16 +140,10 @@ final class InfectionCommitResolverTest extends TestCase
 
             self::fail('The commit should be refused.');
         } catch (InvalidInfectionCommit $exception) {
-            self::assertSame(
-                sprintf('Commit dbc3013 is older than Infection %s, the release the playground runs: its pull request must be rebased.', Runner::CURRENT_INFECTION_VERSION),
-                $exception->getMessage(),
-            );
+            self::assertSame(sprintf('Commit dbc3013 is older than Infection %s, the release the playground runs: its pull request must be rebased.', Runner::CURRENT_INFECTION_VERSION), $exception->getMessage());
         }
 
-        self::assertSame(
-            sprintf('%s/compare/%s...%s?per_page=1', self::API_URL, Runner::CURRENT_INFECTION_VERSION, self::HEAD_SHA),
-            $releaseResponse->getRequestUrl(),
-        );
+        self::assertSame(sprintf('%s/compare/%s...%s?per_page=1', self::API_URL, Runner::CURRENT_INFECTION_VERSION, self::HEAD_SHA), $releaseResponse->getRequestUrl());
     }
 
     public function test_it_needs_the_head_commit_of_the_pull_request(): void
@@ -256,10 +250,7 @@ final class InfectionCommitResolverTest extends TestCase
         $commit = $this->createResolver($httpClient)->resolve($link);
 
         // the commit, not the head of the pull request, must contain the release
-        self::assertSame(
-            sprintf('%s/compare/%s...%s?per_page=1', self::API_URL, Runner::CURRENT_INFECTION_VERSION, self::OLDER_SHA),
-            $releaseResponse->getRequestUrl(),
-        );
+        self::assertSame(sprintf('%s/compare/%s...%s?per_page=1', self::API_URL, Runner::CURRENT_INFECTION_VERSION, self::OLDER_SHA), $releaseResponse->getRequestUrl());
 
         self::assertCommit(self::OLDER_SHA, 3717, $commit);
         self::assertSame(self::API_URL . '/compare/c4fbaf5...' . self::HEAD_SHA . '?per_page=1', $compareResponse->getRequestUrl());

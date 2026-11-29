@@ -35,19 +35,10 @@ declare(strict_types=1);
 
 namespace App\Infection;
 
-final class RunResult
+final readonly class RunResult
 {
-    private string $ansiOutput;
-
-    private ?string $jsonLog;
-
-    public function __construct(
-        string $ansiOutput,
-        ?string $jsonLog,
-        private readonly bool $isBuildFailure = false,
-    ) {
-        $this->ansiOutput = $ansiOutput;
-        $this->jsonLog = $jsonLog;
+    public function __construct(private string $ansiOutput, private ?string $jsonLog, private bool $isBuildFailure = false)
+    {
     }
 
     public static function fromError(string $output): self

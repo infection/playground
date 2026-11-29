@@ -45,7 +45,7 @@ final class RunSubjectTest extends TestCase
     #[DataProvider('provideCode')]
     public function test_it_names_a_run_by_its_first_class_and_method(string $code, ?string $expected): void
     {
-        self::assertSame($expected, (new RunSubject())->describe($code));
+        self::assertSame($expected, new RunSubject()->describe($code));
     }
 
     public static function provideCode(): Generator

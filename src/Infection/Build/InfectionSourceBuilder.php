@@ -76,14 +76,14 @@ class InfectionSourceBuilder
 {
     public const MAX_BUILDS = 30;
 
-    private const DOWNLOAD_TIMEOUT_SEC = 30;
+    private const int DOWNLOAD_TIMEOUT_SEC = 30;
 
-    private const COMPOSER_TIMEOUT_SEC = 120;
+    private const int COMPOSER_TIMEOUT_SEC = 120;
 
     // longer than a run, its build included: a build used more recently may be running
-    private const IN_USE_SEC = 600;
+    private const int IN_USE_SEC = 600;
 
-    private const ARCHIVE_URL = 'https://codeload.github.com/' . InfectionCommit::REPOSITORY . '/zip/%s';
+    private const string ARCHIVE_URL = 'https://codeload.github.com/' . InfectionCommit::REPOSITORY . '/zip/%s';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

@@ -44,22 +44,10 @@ use PhpParser\Parser;
 use PhpParser\PrettyPrinter\Standard;
 use Webmozart\Assert\Assert;
 
-final class ClassesExtractor
+final readonly class ClassesExtractor
 {
-    private Parser $parser;
-
-    private NodeTraverser $traverser;
-
-    private Standard $prettyPrinter;
-
-    private ExtractClassesVisitor $extractClassesVisitor;
-
-    public function __construct(Parser $parser, NodeTraverser $traverser, Standard $prettyPrinter, ExtractClassesVisitor $extractClassesVisitor)
+    public function __construct(private Parser $parser, private NodeTraverser $traverser, private Standard $prettyPrinter, private ExtractClassesVisitor $extractClassesVisitor)
     {
-        $this->parser = $parser;
-        $this->traverser = $traverser;
-        $this->prettyPrinter = $prettyPrinter;
-        $this->extractClassesVisitor = $extractClassesVisitor;
     }
 
     /**

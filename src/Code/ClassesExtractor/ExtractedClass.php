@@ -35,25 +35,13 @@ declare(strict_types=1);
 
 namespace App\Code\ClassesExtractor;
 
-final class ExtractedClass
+final readonly class ExtractedClass
 {
-    private string $className;
-
-    private string $code;
-
-    /**
-     * @var array<int, int>
-     */
-    private array $lineMap;
-
     /**
      * @param array<int, int> $lineMap line in the extracted file => line in the submitted code
      */
-    public function __construct(string $className, string $code, array $lineMap = [])
+    public function __construct(private string $className, private string $code, private array $lineMap = [])
     {
-        $this->className = $className;
-        $this->code = $code;
-        $this->lineMap = $lineMap;
     }
 
     public function getClassName(): string

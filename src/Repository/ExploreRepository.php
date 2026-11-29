@@ -50,9 +50,9 @@ use function intdiv;
  * The queries of the Explore page. It shows every run that Infection got to the end of, but the default
  * example; the totals and the leaderboard count every run.
  */
-final class ExploreRepository
+final readonly class ExploreRepository
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
+    public function __construct(private EntityManagerInterface $entityManager)
     {
     }
 

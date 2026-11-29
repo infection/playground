@@ -43,7 +43,7 @@ use PHPUnit\Framework\TestCase;
 
 final class LineMapBuilderTest extends TestCase
 {
-    private const CODE = <<<'PHP'
+    private const string CODE = <<<'PHP'
         <?php
 
         namespace Infected;
@@ -68,7 +68,7 @@ final class LineMapBuilderTest extends TestCase
     public function test_it_maps_the_lines_of_a_run_made_with_php_parser_5(): void
     {
         // php-parser 5 prints `} else if ($a < 5) {` on line 13 and `return $a + 3;` on line 16
-        $lineMap = (new LineMapBuilder())->build(self::CODE, self::buildJsonLog([
+        $lineMap = new LineMapBuilder()->build(self::CODE, self::buildJsonLog([
             [13, '        } else if ($a < 5) {'],
             [16, '        return $a + 3;'],
         ]));
@@ -80,7 +80,7 @@ final class LineMapBuilderTest extends TestCase
     public function test_it_maps_the_lines_of_a_run_made_with_php_parser_4(): void
     {
         // php-parser 4 printed `} else {` and `if ($a < 5) {` on lines of their own: `return $a + 3;` is on line 18
-        $lineMap = (new LineMapBuilder())->build(self::CODE, self::buildJsonLog([
+        $lineMap = new LineMapBuilder()->build(self::CODE, self::buildJsonLog([
             // a mutant without a removed line is skipped, not the ones after it
             [14, null],
             [14, '        } else if ($a < 5) {'],
@@ -93,14 +93,14 @@ final class LineMapBuilderTest extends TestCase
 
     public function test_it_maps_the_lines_with_the_current_printer_without_a_log(): void
     {
-        $lineMap = (new LineMapBuilder())->build(self::CODE, null);
+        $lineMap = new LineMapBuilder()->build(self::CODE, null);
 
         self::assertSame(17, $lineMap['SourceClass'][16]);
     }
 
     public function test_it_returns_no_lines_for_code_that_does_not_parse(): void
     {
-        self::assertSame([], (new LineMapBuilder())->build('<?php class {', null));
+        self::assertSame([], new LineMapBuilder()->build('<?php class {', null));
     }
 
     /**

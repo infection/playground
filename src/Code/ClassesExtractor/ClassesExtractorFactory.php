@@ -44,7 +44,7 @@ final class ClassesExtractorFactory
 {
     public static function create(?Standard $prettyPrinter = null): ClassesExtractor
     {
-        $parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $parser = new ParserFactory()->createForNewestSupportedVersion();
 
         $traverser = new NodeTraverser();
 

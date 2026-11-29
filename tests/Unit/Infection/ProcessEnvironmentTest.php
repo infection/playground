@@ -54,7 +54,7 @@ final class ProcessEnvironmentTest extends TestCase
         putenv('APP_SECRET_OF_THE_TEST');
 
         if ($this->sandboxIniDir !== null) {
-            (new Filesystem())->remove($this->sandboxIniDir);
+            new Filesystem()->remove($this->sandboxIniDir);
         }
     }
 
@@ -129,7 +129,7 @@ final class ProcessEnvironmentTest extends TestCase
     private function createSandboxIniDir(): string
     {
         $this->sandboxIniDir = sys_get_temp_dir() . '/' . uniqid('sandbox-ini-', true);
-        (new Filesystem())->dumpFile($this->sandboxIniDir . '/playground.ini', '');
+        new Filesystem()->dumpFile($this->sandboxIniDir . '/playground.ini', '');
 
         return $this->sandboxIniDir;
     }

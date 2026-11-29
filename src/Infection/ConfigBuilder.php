@@ -36,6 +36,7 @@ declare(strict_types=1);
 namespace App\Infection;
 
 use App\Code\Validator\CodeValidator;
+use function array_any;
 use function implode;
 use function json_decode;
 use function json_encode;
@@ -51,16 +52,16 @@ use function substr;
  */
 final class ConfigBuilder
 {
-    private const TIMEOUT = 3;
+    private const int TIMEOUT = 3;
     // Infection gives each PHPStan run on a mutant the same timeout as a test run, and PHPStan
     // starts slower than PHPUnit: on a busy machine it does not finish one file in 3 seconds
-    private const PHPSTAN_TIMEOUT = 10;
+    private const int PHPSTAN_TIMEOUT = 10;
 
-    private const NAMESPACE = 'Infected';
+    private const string NAMESPACE = 'Infected';
 
     // installed by the Dockerfile
-    private const MAGO_PATH = '/usr/local/bin/mago';
-    private const PHPSTAN_PATH = '/usr/local/bin/phpstan.phar';
+    private const string MAGO_PATH = '/usr/local/bin/mago';
+    private const string PHPSTAN_PATH = '/usr/local/bin/phpstan.phar';
 
     public function build(string $userProvidedConfig, ?StaticAnalysisTool $staticAnalysisTool = null): string
     {
@@ -115,13 +116,7 @@ final class ConfigBuilder
      */
     private function containsCustomMutator(array $mutators): bool
     {
-        foreach ($mutators as $mutatorName => $mutatorConfig) {
-            if ($this->isCustomMutatorName($mutatorName)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($mutators, fn (bool $_mutatorConfig, string $mutatorName): bool => $this->isCustomMutatorName($mutatorName));
     }
 
     /**

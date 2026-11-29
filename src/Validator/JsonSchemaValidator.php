@@ -49,11 +49,8 @@ use Webmozart\Assert\Assert;
 
 class JsonSchemaValidator extends ConstraintValidator
 {
-    private string $projectDir;
-
-    public function __construct(string $projectDir)
+    public function __construct(private readonly string $projectDir)
     {
-        $this->projectDir = $projectDir;
     }
 
     public function validate(mixed $value, Constraint $constraint): void
@@ -87,9 +84,7 @@ class JsonSchemaValidator extends ConstraintValidator
         $validationErrors = $validator->getErrors();
 
         $errors = array_map(
-            static function (array $error): string {
-                return sprintf('[%s] %s%s', $error['property'], $error['message'], PHP_EOL);
-            },
+            static fn (array $error): string => sprintf('[%s] %s%s', $error['property'], $error['message'], PHP_EOL),
             $validationErrors,
         );
 
