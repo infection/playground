@@ -124,7 +124,7 @@ count = 2
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "invalid-operand"
 message = "Invalid type for left operand."
-count = 3
+count = 2
 
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
@@ -279,19 +279,7 @@ count = 1
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `substr`: expected `int`, but found `mixed`."
-count = 2
-
-[[issues]]
-file = "src/Html/Ansi/AnsiToHtmlConverter.php"
-code = "mixed-argument"
 message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Html/Ansi/AnsiToHtmlConverter.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `substr`: expected `int|null`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -316,7 +304,7 @@ count = 1
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 14
+count = 13
 
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
@@ -333,31 +321,13 @@ count = 2
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "mixed-operand"
-message = "Left operand in `<` comparison has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Html/Ansi/AnsiToHtmlConverter.php"
-code = "mixed-operand"
 message = "Left operand in `>=` comparison has `mixed` type."
 count = 1
 
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "mixed-operand"
-message = "Left operand in `>` comparison has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Html/Ansi/AnsiToHtmlConverter.php"
-code = "mixed-operand"
 message = "Left operand in binary operation has type `mixed`."
-count = 2
-
-[[issues]]
-file = "src/Html/Ansi/AnsiToHtmlConverter.php"
-code = "mixed-operand"
-message = "Right operand in binary operation has type `mixed`."
 count = 2
 
 [[issues]]
@@ -455,12 +425,6 @@ file = "src/Infection/Build/InfectionCommitResolver.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 3
-
-[[issues]]
-file = "src/Infection/Build/InfectionCommitResolver.php"
-code = "redundant-cast"
-message = "Redundant cast to `(string)`: the expression already has this type."
-count = 1
 
 [[issues]]
 file = "src/Infection/Build/InfectionCommitResolver.php"
@@ -713,12 +677,6 @@ file = "tests/Unit/Infection/Build/InfectionCommitResolverTest.php"
 code = "deprecated-method"
 message = 'Call to deprecated method: `PHPUnit\Framework\TestCase::expectExceptionMessage`.'
 count = 8
-
-[[issues]]
-file = "tests/Unit/Infection/Build/InfectionCommitResolverTest.php"
-code = "less-specific-nested-argument-type"
-message = "Argument type mismatch for argument #2 of `preg_grep`: expected `array<array-key, string>`, but provided type `array<array-key, mixed>` is less specific."
-count = 1
 
 [[issues]]
 file = "tests/Unit/Infection/Build/InfectionCommitTest.php"
