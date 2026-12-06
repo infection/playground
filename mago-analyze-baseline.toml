@@ -279,7 +279,7 @@ count = 1
 [[issues]]
 file = "src/Html/Ansi/AnsiToHtmlConverter.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -713,12 +713,6 @@ file = "tests/Unit/Infection/ProcessEnvironmentTest.php"
 code = "possibly-null-operand"
 message = "Possibly null right operand used in string concatenation (type `null|string`)."
 count = 2
-
-[[issues]]
-file = "tests/Unit/Infection/RequestTimeLimitTest.php"
-code = "invalid-property-assignment-value"
-message = "Invalid type for property `$originalTimeLimit`: expected `string`, but got `false|string`."
-count = 1
 
 [[issues]]
 file = "tests/Unit/Validator/ValidInfectionCommitLinkValidatorTest.php"

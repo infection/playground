@@ -92,7 +92,7 @@
         }
     },
     "require-dev": {
-        "carthage-software/mago": "^1.61.0",
+        "carthage-software/mago": "^1.65.0",
         "friendsofphp/php-cs-fixer": "^3.95",
         "infection/infection": "^0.35.12",
         "phpstan/extension-installer": "^1.4",
