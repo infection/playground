@@ -2,7 +2,7 @@
 
 # Versions
 # pinned to the patch release: 8.5.12 fixes CVE-2026-109618 and CVE-2026-109619 (remote code execution)
-FROM dunglas/frankenphp:1-php8.5.13@sha256:17ff6554ba6de527d17aa5ec37e2a3bc3b182d7dbea9362f9a02eb5b4a1c4b95 AS frankenphp_upstream
+FROM dunglas/frankenphp:1-php8.5.13@sha256:5d79780df5aabf790f6812481b2515a209a5a9a16d6a9515b7e727f3a1dc30f7 AS frankenphp_upstream
 
 # Tailwind CSS 3 standalone CLI (symfonycasts/tailwind-bundle runs it, see config/packages/symfonycasts_tailwind.yaml).
 # Checksums: https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.19/sha256sums.txt
