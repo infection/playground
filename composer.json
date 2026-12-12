@@ -100,7 +100,7 @@
         "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^13.4",
-        "rector/rector": "^2.9",
+        "rector/rector": "^2.9.3",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
         "symfony/security-core": "8.2.*",
