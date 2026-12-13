@@ -92,14 +92,14 @@
         }
     },
     "require-dev": {
-        "carthage-software/mago": "^1.65.0",
+        "carthage-software/mago": "^1.65.1",
         "friendsofphp/php-cs-fixer": "^3.95",
         "infection/infection": "^0.35.15",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.3",
         "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^13.4",
+        "phpunit/phpunit": "^13.5",
         "rector/rector": "^2.9.3",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
