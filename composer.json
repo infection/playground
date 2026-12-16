@@ -13,7 +13,7 @@
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
-        "hashids/hashids": "^5.0",
+        "hashids/hashids": "^5.1",
         "justinrainbow/json-schema": "^6.16",
         "nikic/php-parser": "^5.10",
         "ramsey/uuid": "^4.10",
