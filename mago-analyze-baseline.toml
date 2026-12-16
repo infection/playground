@@ -50,12 +50,6 @@ count = 1
 
 [[issues]]
 file = "src/Controller/PlaygroundController.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array index accessed on `array<int, int>|array{}`."
-count = 1
-
-[[issues]]
-file = "src/Controller/PlaygroundController.php"
 code = "redundant-docblock-type"
 message = "Redundant docblock type for variable `$example`."
 count = 1
@@ -629,12 +623,6 @@ file = "src/Validator/ValidPhpCodeValidator.php"
 code = "incompatible-parameter-name"
 message = 'Parameter #1 of `App\Validator\ValidPhpCodeValidator::validate()` is named `$phpCode` but parent `Symfony\Component\Validator\ConstraintValidator::validate()` names it `$value`'
 count = 1
-
-[[issues]]
-file = "tests/Functional/Controller/PlaygroundControllerTest.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array index accessed on `array<int, int>|array{}`."
-count = 4
 
 [[issues]]
 file = "tests/Functional/RefuseHttpRequestsTest.php"
