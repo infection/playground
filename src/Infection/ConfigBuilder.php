@@ -41,6 +41,7 @@ use function implode;
 use function json_decode;
 use function json_encode;
 use const JSON_THROW_ON_ERROR;
+use JsonException;
 use function sprintf;
 use function str_starts_with;
 use function strlen;
@@ -63,6 +64,9 @@ final class ConfigBuilder
     private const string MAGO_PATH = '/usr/local/bin/mago';
     private const string PHPSTAN_PATH = '/usr/local/bin/phpstan.phar';
 
+    /**
+     * @throws JsonException when the config is not valid JSON
+     */
     public function build(string $userProvidedConfig, ?StaticAnalysisTool $staticAnalysisTool = null): string
     {
         $basicConfig = self::getNotOverridableBaseConfig();

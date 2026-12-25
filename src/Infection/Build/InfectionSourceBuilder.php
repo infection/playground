@@ -45,6 +45,7 @@ use function flock;
 use function fopen;
 use function json_encode;
 use const JSON_THROW_ON_ERROR;
+use JsonException;
 use const LOCK_EX;
 use RuntimeException;
 use SplFileInfo;
@@ -243,7 +244,11 @@ class InfectionSourceBuilder
 
         if ($this->gitHubToken !== '') {
             // only Composer gets the token, not Infection
-            $environment['COMPOSER_AUTH'] = json_encode(['github-oauth' => ['github.com' => $this->gitHubToken]], JSON_THROW_ON_ERROR);
+            try {
+                $environment['COMPOSER_AUTH'] = json_encode(['github-oauth' => ['github.com' => $this->gitHubToken]], JSON_THROW_ON_ERROR);
+            } catch (JsonException $exception) {
+                throw new RuntimeException('The GitHub token of Composer could not be encoded.', previous: $exception);
+            }
         }
 
         $process = new Process(
