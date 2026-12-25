@@ -52,6 +52,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Hashids\Hashids;
 use function json_encode;
 use const JSON_THROW_ON_ERROR;
+use JsonException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormErrorIterator;
@@ -83,6 +84,9 @@ class PlaygroundController extends AbstractController
         return $this->renderPlayground($form);
     }
 
+    /**
+     * @throws JsonException
+     */
     #[Route('/r', name: 'playground_create_example', methods: ['POST'])]
     public function createExample(Request $request, EntityManagerInterface $em): Response
     {
@@ -148,6 +152,9 @@ class PlaygroundController extends AbstractController
         return $this->renderPlayground($form, $createExampleRequest);
     }
 
+    /**
+     * @throws JsonException
+     */
     #[Route('/r/{exampleIdHash}', name: 'playground_display_example', methods: ['GET'])]
     public function displayExample(string $exampleIdHash, EntityManagerInterface $em): Response
     {

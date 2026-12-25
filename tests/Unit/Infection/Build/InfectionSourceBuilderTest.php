@@ -255,6 +255,13 @@ final class InfectionSourceBuilderTest extends TestCase
         $this->assertBuildFails($builder, "The dependencies of the commit could not be installed: Your lock file does not contain a compatible set of packages.\n");
     }
 
+    public function test_it_reports_the_github_token_that_cannot_be_encoded(): void
+    {
+        $builder = $this->createBuilder(new MockHttpClient([new MockResponse($this->createArchive(), ['http_code' => 200])]), self::COMPOSER, "\xff");
+
+        $this->assertBuildFails($builder, 'The GitHub token of Composer could not be encoded.');
+    }
+
     private function assertBuildFails(InfectionSourceBuilder $builder, string $expectedMessage): void
     {
         try {

@@ -34,14 +34,11 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
-use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Config\RectorConfig;
 use Rector\Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector;
-use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
-use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 
 return RectorConfig::configure()
@@ -66,11 +63,8 @@ return RectorConfig::configure()
         __DIR__ . '/src/Html/Ansi',
         AddArrowFunctionReturnTypeRector::class,
         AssertEmptyNullableObjectToAssertInstanceofRector::class,
-        AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector::class,
         ExplicitNullableObjectInstanceRector::class,
         FlipNegatedTernaryInstanceofRector::class,
-        LocallyCalledStaticMethodToNonStaticRector::class,
-        SensitiveHereNowDocRector::class,
         // PHP-CS-Fixer's php_unit_test_case_static_method_calls enforces self::assert*()
         PreferPHPUnitThisCallRector::class,
     ])
