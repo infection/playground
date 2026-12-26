@@ -692,12 +692,6 @@ count = 1
 
 [[issues]]
 file = "tests/Unit/Infection/ProcessEnvironmentTest.php"
-code = "possibly-false-operand"
-message = "Possibly false left operand used in string concatenation (type `false|string`)."
-count = 1
-
-[[issues]]
-file = "tests/Unit/Infection/ProcessEnvironmentTest.php"
 code = "possibly-null-operand"
 message = "Possibly null right operand used in string concatenation (type `null|string`)."
 count = 2

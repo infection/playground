@@ -58,7 +58,7 @@ final class ConfigBuilder
     // starts slower than PHPUnit: on a busy machine it does not finish one file in 3 seconds
     private const int PHPSTAN_TIMEOUT = 10;
 
-    private const string NAMESPACE = 'Infected';
+    private const string CODE_NAMESPACE = 'Infected';
 
     // installed by the Dockerfile
     private const string MAGO_PATH = '/usr/local/bin/mago';
@@ -143,7 +143,7 @@ final class ConfigBuilder
 
     private function getStaticNamespace(): string
     {
-        return sprintf('%s\\', self::NAMESPACE);
+        return sprintf('%s\\', self::CODE_NAMESPACE);
     }
 
     private function isCustomMutatorName(string $mutatorName): bool
