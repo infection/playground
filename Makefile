@@ -6,7 +6,8 @@ PHPSTAN_ARGS=analyse -c phpstan.dist.neon --memory-limit=1G
 TWIGSTAN=vendor/bin/twigstan
 MAGO=vendor/bin/mago
 RECTOR=vendor/bin/rector
-INFECTION=php -d memory_limit=1G vendor/bin/infection
+# turbocov does not collect coverage when Xdebug is loaded: the ini file of Xdebug of the dev image is left out.
+INFECTION=PHP_INI_SCAN_DIR=":$(PHP_INI_DIR)/app.conf.d" php -d memory_limit=1G vendor/bin/infection
 INFECTION_THREADS ?= 4
 
 # Compare changed lines against the PR base branch, or master for local runs.

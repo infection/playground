@@ -1,8 +1,8 @@
 #syntax=docker/dockerfile:1
 
 # Versions
-# pinned to the patch release: 8.5.12 fixes CVE-2026-109618 and CVE-2026-109619 (remote code execution)
-FROM dunglas/frankenphp:1-php8.5.14@sha256:5dfb1f8d72fb9bc7eda424708b2cd75ea5fe8bece3db4da855c1250afd16c08c AS frankenphp_upstream
+# pinned to the patch release
+FROM dunglas/frankenphp:1-php8.6.1@sha256:277a8773f66749cf56f64d645ac9277797dd9c7c7cc728f4c66eee5bc860143e AS frankenphp_upstream
 
 # Tailwind CSS 3 standalone CLI (symfonycasts/tailwind-bundle runs it, see config/packages/symfonycasts_tailwind.yaml).
 # Checksums: https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.19/sha256sums.txt
@@ -37,6 +37,12 @@ FROM scratch AS phpstan
 ADD --checksum=sha256:85157dba3d95d77ca603d2b7303aa78a538f9e3b56ccad07dd794c53aa96d1ae \
 	https://github.com/phpstan/phpstan/releases/download/2.3.1/phpstan.phar /phpstan.phar
 
+# The PHPUnit driver of turbocov, for the playground runs (see Runner::getAutoload()): the prod image
+# does not have the dev dependencies of Composer. The version is the one of composer.lock.
+FROM scratch AS turbocov_phpunit
+ADD --checksum=sha256:dfd3f32822488e25a67fba7174482e2e2d2e2d34c34101f5aa9e9f5391916f6a \
+	https://codeload.github.com/shipmonk-rnd/turbocov-phpunit/tar.gz/refs/tags/0.2.0 /turbocov-phpunit.tar.gz
+
 ARG TARGETARCH
 # hadolint ignore=DL3006
 FROM tailwind_${TARGETARCH} AS tailwind
@@ -63,16 +69,24 @@ RUN <<-EOF
 	apt-get install -y --no-install-recommends \
 		file \
 		git
-	# pcov collects the code coverage that Infection needs for the playground runs.
+	# the images of PHP 8.6 do not have mbstring anymore
 	install-php-extensions \
 		@composer \
 		apcu \
 		bcmath \
 		intl \
+		mbstring \
 		opcache \
-		pcov \
 		zip
+	# turbocov collects the code coverage that Infection needs. No ini file of the image loads it:
+	# only the processes that collect coverage do, see frankenphp/playground.conf.d/turbocov.ini and infection.json5.
+	install-php-extensions --dont-enable shipmonk/turbocov:0.2.0
 	rm -rf /var/lib/apt/lists/*
+EOF
+
+RUN --mount=type=bind,from=turbocov_phpunit,source=/turbocov-phpunit.tar.gz,target=/mnt/turbocov-phpunit.tar.gz <<-EOF
+	mkdir -p /opt/turbocov-phpunit
+	tar -xzf /mnt/turbocov-phpunit.tar.gz -C /opt/turbocov-phpunit --strip-components=1 --wildcards '*/src'
 EOF
 
 COPY --link --chmod=755 --from=tailwind /tailwindcss /usr/local/bin/tailwindcss
@@ -105,7 +119,7 @@ RUN install-php-extensions pdo_mysql
 
 COPY --link frankenphp/conf.d/10-app.ini $PHP_INI_DIR/app.conf.d/
 # not in a directory PHP scans by default: only the processes that run the submitted code read it
-COPY --link frankenphp/playground.conf.d/playground.ini $PHP_INI_DIR/playground.conf.d/
+COPY --link frankenphp/playground.conf.d/ $PHP_INI_DIR/playground.conf.d/
 COPY --link --chmod=755 frankenphp/docker-entrypoint.sh /usr/local/bin/docker-entrypoint
 COPY --link frankenphp/Caddyfile /etc/frankenphp/Caddyfile
 
@@ -119,12 +133,18 @@ FROM frankenphp_base AS frankenphp_dev
 
 ENV APP_ENV=dev
 ENV XDEBUG_MODE=off
+ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d:$PHP_INI_DIR/xdebug.conf.d"
 ENV FRANKENPHP_WORKER_CONFIG=watch
 
 # dev dependencies
 RUN <<-EOF
 	mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
-	install-php-extensions xdebug
+	# 3.6 is the first version that supports PHP 8.6, which install-php-extensions does not know yet
+	install-php-extensions --dont-enable --unsupported-extensions=force xdebug:3.6.0alpha1
+	# turbocov does not collect coverage when Xdebug is loaded: the processes that collect coverage leave this directory out,
+	# see ProcessEnvironment::createSandboxed() and the Makefile
+	mkdir "$PHP_INI_DIR/xdebug.conf.d"
+	echo 'zend_extension = xdebug' > "$PHP_INI_DIR/xdebug.conf.d/xdebug.ini"
 	useradd -m -s /bin/bash nonroot
 	git config --system --add safe.directory /app
 EOF
@@ -204,6 +224,7 @@ COPY --from=frankenphp_prod_builder /usr/local/etc/php/playground.conf.d /usr/lo
 
 COPY --from=frankenphp_prod_builder /etc/frankenphp/Caddyfile /etc/frankenphp/Caddyfile
 COPY --from=frankenphp_prod_builder /opt/monaco /opt/monaco
+COPY --from=frankenphp_prod_builder /opt/turbocov-phpunit /opt/turbocov-phpunit
 
 # CA certificates for TLS, file/libmagic for Symfony MIME type detection
 COPY --from=frankenphp_prod_builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
