@@ -137,6 +137,9 @@ class Runner
                 '--no-progress',
                 '--show-mutations=0',
                 '--with-uncovered',
+                // PHPStan deletes the containers of its cache that another process has just written: that process crashes,
+                // and Infection reports its mutant as caught by PHPStan
+                ...($staticAnalysisTool === StaticAnalysisTool::PHPStan ? ['--threads=1'] : []),
             ], $rootDir, ProcessEnvironment::createSandboxed());
             $process->setTimeout($processTimeout);
 

@@ -44,6 +44,7 @@ use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use function str_contains;
 use Symfony\Component\Filesystem\Filesystem;
 
 final class RunnerTest extends TestCase
@@ -67,6 +68,33 @@ final class RunnerTest extends TestCase
         self::assertSame('Infection could not be built from commit dbc3013fc473271b4bd86f5ec103702a19d86e83. The sources of the commit could not be downloaded. Run again to retry.', $result->getAnsiOutput());
         self::assertNull($result->getJsonLog());
         self::assertTrue($result->isBuildFailure());
+    }
+
+    #[DataProvider('provideThreadsOptions')]
+    public function test_it_runs_the_processes_of_phpstan_one_after_the_other(?StaticAnalysisTool $staticAnalysisTool, bool $expectedSingleThread): void
+    {
+        $infectionBinary = __DIR__ . '/../../../infection-builds/' . self::ID_HASH . '/print-arguments.php';
+        new Filesystem()->dumpFile($infectionBinary, '<?php echo implode(" ", $argv);');
+
+        $sourceBuilder = self::createStub(InfectionSourceBuilder::class);
+        $sourceBuilder->method('build')->willReturn($infectionBinary);
+
+        $result = $this->createRunner($sourceBuilder)->run(self::ID_HASH, '<?php class SourceClass {}', '<?php', '{}', $staticAnalysisTool, new InfectionCommit(self::SHA));
+
+        self::assertStringContainsString('--with-uncovered', $result->getAnsiOutput());
+        self::assertSame($expectedSingleThread, str_contains($result->getAnsiOutput(), '--threads=1'));
+    }
+
+    /**
+     * @return Generator<string, array{?StaticAnalysisTool, bool}>
+     */
+    public static function provideThreadsOptions(): Generator
+    {
+        yield 'without static analysis' => [null, false];
+
+        yield 'Mago' => [StaticAnalysisTool::Mago, false];
+
+        yield 'PHPStan processes share a cache' => [StaticAnalysisTool::PHPStan, true];
     }
 
     #[DataProvider('provideProcessTimeouts')]
